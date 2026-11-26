@@ -6,6 +6,17 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
+Bug fixes:
+
+Keyboard shortcuts for the functions "Mark duplicate values in columns" and
+  "Rerun the current tab's SQL Query" didn't work.
+
+
+5.2.0 (11/08/2026)
+==================
+
+Enhancements:
+
 https://github.com/squirrel-sql-client/squirrel-sql-code/pull/105
   New default driver definition for UCanAccess, a pure Java JDBC driver for MS Access databases.
   Thanks to Markus Spann for the pull request.

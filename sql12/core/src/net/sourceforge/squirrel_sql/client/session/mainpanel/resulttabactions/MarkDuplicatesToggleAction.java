@@ -41,7 +41,7 @@ public class MarkDuplicatesToggleAction extends SquirrelAction implements ISQLPa
 
    private void doEnable()
    {
-      setEnabled(_resultTabProvider.hasResultTab());
+      setEnabled(true);
    }
 
    public void actionPerformed(ActionEvent evt)

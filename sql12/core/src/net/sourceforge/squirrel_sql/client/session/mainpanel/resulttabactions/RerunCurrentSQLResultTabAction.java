@@ -32,7 +32,7 @@ public class RerunCurrentSQLResultTabAction extends SquirrelAction implements IS
 
    private void doEnable()
    {
-      setEnabled(_resultTabProvider.hasResultTab());
+      setEnabled(true);
    }
 
    public void actionPerformed(ActionEvent evt)
