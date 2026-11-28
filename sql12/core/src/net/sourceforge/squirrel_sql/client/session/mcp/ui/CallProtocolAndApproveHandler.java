@@ -25,7 +25,7 @@ public class CallProtocolAndApproveHandler
 
    public CallApproval callStart(McpCallExecutor callExecutor, Object callArgs)
    {
-      return GUIUtils.callOnSwingEventThread(() -> _callStart(callExecutor, callArgs), true);
+      return GUIUtils.callOnSwingEventThread(() -> _callStart(callExecutor, callArgs));
    }
 
    private CallApproval _callStart(McpCallExecutor callExecutor, Object callArgs)

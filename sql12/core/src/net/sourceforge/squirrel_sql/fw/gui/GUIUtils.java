@@ -429,10 +429,10 @@ public class GUIUtils
         return new Rectangle(x,y,w,h); 
 	}
 	
-	public static <T> T callOnSwingEventThread(Supplier<T> toCall, boolean wait)
+	public static <T> T callOnSwingEventThread(Supplier<T> toCall)
 	{
 		AtomicReference<T> res = new AtomicReference<>();
-		processOnSwingEventThread(() -> res.set(toCall.get()), wait);
+		processOnSwingEventThread(() -> res.set(toCall.get()), true);
 		return res.get();
 	}
 

@@ -8,6 +8,8 @@ Enhancements:
 
 Bug fixes:
 
+Informix Plugin: Fixed EDT violation when executing erroneous SQL.
+
 Keyboard shortcuts for the functions "Mark duplicate values in columns" and
   "Rerun the current tab's SQL Query" didn't work.
 

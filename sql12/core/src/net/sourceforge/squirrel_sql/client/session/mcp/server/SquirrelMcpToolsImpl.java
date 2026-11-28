@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
-
 import net.sourceforge.squirrel_sql.client.session.mcp.server.jsonobjects.McpGetColumnsArgs;
 import net.sourceforge.squirrel_sql.client.session.mcp.server.jsonobjects.McpGetExportedKeysArgs;
 import net.sourceforge.squirrel_sql.client.session.mcp.server.jsonobjects.McpGetImportedKeysArgs;
@@ -54,7 +53,7 @@ public final class SquirrelMcpToolsImpl implements SquirrelMcpTools
       McpCall call = McpCall.getSessionName;
       try
       {
-         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getSession().getTitle()), true));
+         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getSession().getTitle())));
 
          CallApproval callApproval = _mcpServerContext.callStart(mcpCallExecutor, none);
          if( false == callApproval.approved() )
@@ -79,7 +78,7 @@ public final class SquirrelMcpToolsImpl implements SquirrelMcpTools
       McpCall call = McpCall.getDriverClassName;
       try
       {
-         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getSession().getJdbcData().getDriverClassName()), true));
+         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getSession().getJdbcData().getDriverClassName())));
 
          CallApproval callApproval = _mcpServerContext.callStart(mcpCallExecutor, none);
          if( false == callApproval.approved() )
@@ -105,7 +104,7 @@ public final class SquirrelMcpToolsImpl implements SquirrelMcpTools
       McpCall call = McpCall.getDriverName;
       try
       {
-         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDriverName()), true));
+         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDriverName())));
 
          CallApproval callApproval = _mcpServerContext.callStart(mcpCallExecutor, none);
          if( false == callApproval.approved() )
@@ -131,7 +130,7 @@ public final class SquirrelMcpToolsImpl implements SquirrelMcpTools
       McpCall call = McpCall.getDriverVersion;
       try
       {
-         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDriverVersion()), true));
+         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDriverVersion())));
 
          CallApproval callApproval = _mcpServerContext.callStart(mcpCallExecutor, none);
          if( false == callApproval.approved() )
@@ -157,7 +156,7 @@ public final class SquirrelMcpToolsImpl implements SquirrelMcpTools
       McpCall call = McpCall.getDatabaseProductName;
       try
       {
-         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDatabaseProductName()), true));
+         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDatabaseProductName())));
 
 
          CallApproval callApproval = _mcpServerContext.callStart(mcpCallExecutor, none);
@@ -184,7 +183,7 @@ public final class SquirrelMcpToolsImpl implements SquirrelMcpTools
       McpCall call = McpCall.getDatabaseProductVersion;
       try
       {
-         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDatabaseProductVersion()), true));
+         McpCallExecutor mcpCallExecutor = new McpCallExecutor(call, () -> GUIUtils.callOnSwingEventThread(() -> new McpSimpleString(_mcpServerContext.getDatabaseProductVersion())));
 
          CallApproval callApproval = _mcpServerContext.callStart(mcpCallExecutor, none);
          if( false == callApproval.approved() )

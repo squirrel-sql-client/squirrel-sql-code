@@ -20,7 +20,7 @@ package net.sourceforge.squirrel_sql.plugins.informix.exception;
 
 import java.lang.reflect.Method;
 import java.sql.Connection;
-
+import javax.swing.SwingUtilities;
 import net.sourceforge.squirrel_sql.client.session.ISQLEntryPanel;
 import net.sourceforge.squirrel_sql.client.session.ISession;
 import net.sourceforge.squirrel_sql.client.session.event.ISessionListener;
@@ -106,7 +106,14 @@ public class InformixExceptionFormatter extends SessionAdapter implements ISessi
 					int[] bounds = sqlEntryPanel.getBoundsOfSQLToBeExecuted();
 					int start = bounds[0];
 					int newPosition = start + offsetNum - 1;
-					sqlEntryPanel.setCaretPosition(newPosition);
+
+					SwingUtilities.invokeLater(() ->
+					                           {
+															if(0 <= newPosition || newPosition < sqlEntryPanel.getTextComponent().getDocument().getLength())
+															{
+																sqlEntryPanel.setCaretPosition(newPosition);
+															}
+														});
 				}
 			}
 		}
