@@ -6,12 +6,13 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
-Bug fixes:
-
 Enhancements:
 
 https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108
   The cell data dialog offers a new option to execute a command on the cell's content.
+
+
+Bug fixes:
 
 Informix Plugin: Fixed EDT violation when executing erroneous SQL.
 
