@@ -1,5 +1,7 @@
 package net.sourceforge.squirrel_sql.fw.datasetviewer.celldatapopup;
 
+import java.awt.Color;
+import javax.swing.JToggleButton;
 import net.sourceforge.squirrel_sql.client.preferences.themes.ThemesEnum;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.BinaryDisplayConverter;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.DataTypeGeneral;
@@ -10,9 +12,6 @@ import net.sourceforge.squirrel_sql.fw.util.StringManager;
 import net.sourceforge.squirrel_sql.fw.util.StringManagerFactory;
 import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
 import org.fife.ui.rsyntaxtextarea.TokenTypes;
-
-import javax.swing.JToggleButton;
-import java.awt.Color;
 
 public class ReformatHandler
 {
@@ -35,8 +34,11 @@ public class ReformatHandler
       _originalUnformattedTextIsBinaryBase16BinaryData = originalUnformattedTextIsBinaryBase16BinaryData;
 
       _btnReformat = new JToggleButton(s_stringMgr.getString("ReformatHandler.reformatXml"));
-      //GUIUtils.setPreferredWidth(reformatButton, (int) (((double) reformatButton.getPreferredSize().width) * 1.2d));
-      GUIUtils.setMinimumWidth(_btnReformat, (int) (((double) _btnReformat.getMinimumSize().width) * 1.1d));
+      _btnReformat.setToolTipText(s_stringMgr.getString("ReformatHandler.reformatXml"));
+
+      int textWidth = _btnReformat.getFontMetrics(_btnReformat.getFont()) .stringWidth(_btnReformat.getText());
+      GUIUtils.setMinimumWidth(_btnReformat, textWidth + 40);
+      GUIUtils.setPreferredWidth(_btnReformat, textWidth + 40);
 
       _btnReformat.addActionListener(e -> onReformat());
    }

@@ -24,7 +24,7 @@ public class EditFileExternallyOrExecuteCommandSimpleCtrl
    {
       _dlg = new EditFileExternallyOrExecuteCommandSimpleDlg(owningFrame);
 
-      GUIUtils.initLocation(_dlg, 600, 220);
+      GUIUtils.initLocation(_dlg, 600, 230);
       GUIUtils.enableCloseByEscape(_dlg);
 
 

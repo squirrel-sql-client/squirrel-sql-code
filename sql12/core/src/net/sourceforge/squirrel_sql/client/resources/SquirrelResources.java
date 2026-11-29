@@ -244,7 +244,13 @@ public class SquirrelResources extends Resources
 		String FRAME_WITH_RED_DIALOG = "frame_with_red_dialog";
 		String RED_FRAME_WITH_DIALOG = "red_frame_with_dialog";
 
+		// Means the in squirrrel.properties the property
+		// action.net.sourceforge.squirrel_sql.client.session.editexternal.FileEditExternalAction.image
+		// exists.
 		String FILE_EDIT_EXTERNAL = "action.net.sourceforge.squirrel_sql.client.session.editexternal.FileEditExternalAction";
+
+		String COMMAND = "command";
+
 	}
 
 	public SquirrelResources(String rsrcBundleBaseName)

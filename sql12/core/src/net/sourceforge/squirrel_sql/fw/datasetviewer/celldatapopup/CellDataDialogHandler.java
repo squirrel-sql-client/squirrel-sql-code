@@ -153,24 +153,24 @@ public class CellDataDialogHandler
       Dimension dim;
       if (Main.getApplication().getSquirrelPreferences().isRememberValueOfPopup())
       {
-         int width = Props.getInt(PREF_KEY_POPUPEDITABLEIOPANEL_WIDTH, 600);
+         int width = Props.getInt(PREF_KEY_POPUPEDITABLEIOPANEL_WIDTH, 750);
          int height = Props.getInt(PREF_KEY_POPUPEDITABLEIOPANEL_HEIGHT, 300);
          dim = new Dimension(width, height);
       }
       else
       {
          dim = cellDataWindow.getCellDataWindowAdapter().getSize();
-         if (dim.width < 300)
+         if (dim.width < 450)
          {
-            dim.width = 300;
+            dim.width = 450;
          }
          if (dim.height < 300)
          {
             dim.height = 300;
          }
-         if (dim.width > 600)
+         if (dim.width > 750)
          {
-            dim.width = 600;
+            dim.width = 750;
          }
          if (dim.height > 500)
          {

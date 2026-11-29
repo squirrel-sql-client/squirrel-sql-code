@@ -61,8 +61,6 @@ import net.sourceforge.squirrel_sql.fw.gui.action.BaseAction;
 import net.sourceforge.squirrel_sql.fw.gui.stdtextpopup.TextPopupMenu;
 import net.sourceforge.squirrel_sql.fw.gui.textfind.TextFindCtrl;
 import net.sourceforge.squirrel_sql.fw.util.DesktopUtil;
-import net.sourceforge.squirrel_sql.fw.util.IOUtilities;
-import net.sourceforge.squirrel_sql.fw.util.IOUtilitiesImpl;
 import net.sourceforge.squirrel_sql.fw.util.SquirrelConstants;
 import net.sourceforge.squirrel_sql.fw.util.StringManager;
 import net.sourceforge.squirrel_sql.fw.util.StringManagerFactory;
@@ -119,18 +117,8 @@ public class PopupEditableIOPanel extends JPanel
 	private JCheckBox showAscii = null;
 	private boolean previousShowAscii;
 
-	private IOUtilities _iou = new IOUtilitiesImpl();
-
 	private final ReformatHandler _reformatHandler;
 	private boolean _dontReactToBinaryDisplayChanges;
-
-	// text put in file name field to indicate that we should
-	// create a temp file for export
-	private final String TEMP_FILE_FLAG = "<temp file>";
-
-	// Symbol used by user in Command field to indicate
-	// "Put the file name here" when the command is executed.
-	private final String FILE_REPLACE_FLAG = "%f";
 
 	/**
 	 * Constructor
@@ -309,11 +297,13 @@ public class PopupEditableIOPanel extends JPanel
 
 		Dimension preferredSize = cboFileName.getPreferredSize();
 		// ensure, that the text field has a suitable size, even the panel is too small.
-		cboFileName.setMinimumSize(new Dimension(preferredSize.width / 2, preferredSize.height));
+		//cboFileName.setPreferredSize(new Dimension(500, preferredSize.height));
+		//cboFileName.setMinimumSize(new Dimension(500, preferredSize.height));
+		//cboFileName.setBorder(BorderFactory.createLineBorder(Color.red));
 		gbc.gridx++;
 		
 		eiPanel.add(cboFileName, gbc);
-		gbc.fill = GridBagConstraints.NONE;;
+		gbc.fill = GridBagConstraints.NONE;
 		gbc.weightx=0;
 
 		JButton browseButton = new JButton(Main.getApplication().getResources().getIcon(SquirrelResources.IImageNames.DIR_GIF));
@@ -337,6 +327,14 @@ public class PopupEditableIOPanel extends JPanel
 		gbc.gridx++;
 		eiPanel.add(editExternalButton, gbc);
 
+		JButton executeCommandOnContentButton = new JButton(Main.getApplication().getResources().getIcon(SquirrelResources.IImageNames.COMMAND));
+		executeCommandOnContentButton.setToolTipText(s_stringMgr.getString("popupeditableIoPanel.executeCommandOnContent.tooltip"));
+		executeCommandOnContentButton.addActionListener(e -> onExecuteCommandOnContent());
+
+		gbc.gridx++;
+		eiPanel.add(executeCommandOnContentButton, gbc);
+
+
 		JButton importButton = new JButton(Main.getApplication().getResources().getIcon(SquirrelResources.IImageNames.FILE_ARROW));
 		importButton.setToolTipText(s_stringMgr.getString("popupeditableIoPanel.import.tooltip"));
 		importButton.addActionListener(e -> onActionImport());
@@ -354,7 +352,7 @@ public class PopupEditableIOPanel extends JPanel
 		return eiPanel;
 	}
 
-	private JToggleButton addReformatToggleButton(JPanel eiPanel, GridBagConstraints gbc, JToggleButton btnReformat)
+   private JToggleButton addReformatToggleButton(JPanel eiPanel, GridBagConstraints gbc, JToggleButton btnReformat)
 	{
 		gbc.gridx++;
 		eiPanel.add(btnReformat, gbc);
@@ -721,6 +719,33 @@ public class PopupEditableIOPanel extends JPanel
 			s_log.error(msg, e);
       }
    }
+
+	private void onExecuteCommandOnContent()
+	{
+		ExecuteCommandOnCellContentCtrl ctrl = new ExecuteCommandOnCellContentCtrl(GUIUtils.getOwningFrame(this));
+		if(false == ctrl.isOk())
+		{
+			return;
+		}
+
+		String command = StringUtils.replace(ctrl.getCommand(), "@content", _textArea.getText());
+
+		String msg = s_stringMgr.getString("popupeditableIoPanel.command.on.content", command);
+
+		try
+		{
+			Runtime.getRuntime().exec(command);
+			Main.getApplication().getMessageHandler().showMessage(msg);
+			s_log.info(command);
+
+		}
+		catch(Exception e)
+		{
+			Main.getApplication().getMessageHandler().showErrorMessage(msg, e);
+			s_log.error(msg, e);
+		}
+	}
+
 
 	/**
 	 * Function to import data from a file.

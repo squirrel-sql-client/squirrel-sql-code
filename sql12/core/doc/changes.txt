@@ -8,6 +8,11 @@ Enhancements:
 
 Bug fixes:
 
+Enhancements:
+
+https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108
+  The cell data dialog offers a new option to execute a command on the cell's content.
+
 Informix Plugin: Fixed EDT violation when executing erroneous SQL.
 
 Keyboard shortcuts for the functions "Mark duplicate values in columns" and
