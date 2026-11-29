@@ -251,6 +251,8 @@ public class SquirrelResources extends Resources
 
 		String COMMAND = "command";
 
+		String HOME12X12 = "home12x12";
+
 	}
 
 	public SquirrelResources(String rsrcBundleBaseName)
