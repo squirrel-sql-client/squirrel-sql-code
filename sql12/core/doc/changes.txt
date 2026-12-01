@@ -6,7 +6,7 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
-SQuirreL's status bar offer's to open SQuirreL's user directory in file manager.
+SQuirreL's status bar offer's to open SQuirreL's user or home directory in file manager.
 
 https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108
   The cell data dialog offers a new option to execute a command on the cell's content.

@@ -43,7 +43,7 @@ public class MainFrameStatusBar extends JPanel
 	private final GridBagConstraints _gbc = new GridBagConstraints();
 	private JTextField _textLbl = new JTextField();
    private AliasKeyPasswordStatusBarPanel _aliasKeyPasswordStatusBarPanel;
-	private UserDirButtonStatusBarPanel _userDirButtonStatusBarPanel = new UserDirButtonStatusBarPanel();
+	private ToHomeStatusBarPanel _toHomeStatusBarPanel = new ToHomeStatusBarPanel();
 	private MemoryPanel _memoryPanel;
 
 
@@ -73,7 +73,7 @@ public class MainFrameStatusBar extends JPanel
 		_gbc.gridx = GridBagConstraints.RELATIVE;
 		_gbc.insets.left = 2;
 
-		addJComponent(_userDirButtonStatusBarPanel);
+		addJComponent(_toHomeStatusBarPanel);
 
 		_aliasKeyPasswordStatusBarPanel = new AliasKeyPasswordStatusBarPanel();
       addJComponent(_aliasKeyPasswordStatusBarPanel);
