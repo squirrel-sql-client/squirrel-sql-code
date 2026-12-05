@@ -19,7 +19,29 @@ package net.sourceforge.squirrel_sql.client.gui;
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+import java.awt.BorderLayout;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FilenameFilter;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import net.sourceforge.squirrel_sql.client.IApplication;
+import net.sourceforge.squirrel_sql.client.Main;
 import net.sourceforge.squirrel_sql.client.gui.desktopcontainer.DialogWidget;
 import net.sourceforge.squirrel_sql.client.preferences.SquirrelPreferences;
 import net.sourceforge.squirrel_sql.client.util.ApplicationFiles;
@@ -29,21 +51,12 @@ import net.sourceforge.squirrel_sql.fw.gui.GUIUtils;
 import net.sourceforge.squirrel_sql.fw.gui.ToolBar;
 import net.sourceforge.squirrel_sql.fw.gui.stdtextpopup.TextPopupMenu;
 import net.sourceforge.squirrel_sql.fw.props.Props;
+import net.sourceforge.squirrel_sql.fw.util.DesktopUtil;
 import net.sourceforge.squirrel_sql.fw.util.StringManager;
 import net.sourceforge.squirrel_sql.fw.util.StringManagerFactory;
 import net.sourceforge.squirrel_sql.fw.util.log.ILogger;
 import net.sourceforge.squirrel_sql.fw.util.log.LoggerController;
-
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FilenameFilter;
+import net.sourceforge.squirrel_sql.fw.util.log.SQLoggerKernel;
 
 /**
  * This sheet shows the SQuirreL log files.
@@ -85,6 +98,11 @@ public class ViewLogsSheet extends DialogWidget
 	private final JCheckBox _debugChkbox = new JCheckBox("Debug");
 
 	private final JCheckBox _infoChkbox = new JCheckBox("Info");
+
+	private final JButton _openLogDirBtn = new JButton(s_stringMgr.getString("ViewLogsSheet.open.log.dir"));
+
+	private final JButton _deleteLogsBtn = new JButton(s_stringMgr.getString("ViewLogsSheet.delete.logs"));
+
 
 	/** Directory containing the log files. */
 	private final File _logDir;
@@ -479,10 +497,20 @@ public class ViewLogsSheet extends DialogWidget
 		_debugChkbox.setSelected(_prefs.getShowDebugLogMessage());
 		_debugChkbox.addActionListener(e -> _prefs.setShowDebugLogMessages(_debugChkbox.isSelected()));
 
+		_openLogDirBtn.addActionListener(e -> onOpenLogDir());
+		_openLogDirBtn.setToolTipText(s_stringMgr.getString("ViewLogsSheet.open.log.dir.tooltip"));
+
+		_deleteLogsBtn.addActionListener(e -> onDeleteLogs());
+
 		pnl.add(_errorChkbox);
 		pnl.add(_warnChkbox);
 		pnl.add(_infoChkbox);
 		pnl.add(_debugChkbox);
+
+		pnl.add(_openLogDirBtn);
+		pnl.add(_deleteLogsBtn);
+
+
 
 		GUIUtils.setJButtonSizesTheSame(new JButton[] { closeBtn, _refreshBtn });
 		getRootPane().setDefaultButton(closeBtn);
@@ -490,7 +518,26 @@ public class ViewLogsSheet extends DialogWidget
 		return pnl;
 	}
 
-	private final class ChangeLogListener implements ActionListener
+   private void onDeleteLogs()
+   {
+		String msg = s_stringMgr.getString("ViewLogsSheet.confirm.delete.all.logs.in", new ApplicationFiles().getExecutionLogDir().getAbsolutePath());
+
+	   if(JOptionPane.YES_OPTION == JOptionPane.showConfirmDialog(this.getParentWindow(), msg))
+		{
+			Exception exception = SQLoggerKernel.deleteAllLogs();
+			if(null != exception)
+			{
+				Main.getApplication().getMessageHandler().showErrorMessage("Failed to delete log files", exception);
+			}
+		}
+   }
+
+   private void onOpenLogDir()
+   {
+		DesktopUtil.openInFileManager(new ApplicationFiles().getExecutionLogFile());
+   }
+
+   private final class ChangeLogListener implements ActionListener
 	{
 		public void actionPerformed(ActionEvent evt)
 		{

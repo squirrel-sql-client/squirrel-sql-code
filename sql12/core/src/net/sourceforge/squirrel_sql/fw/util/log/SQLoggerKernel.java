@@ -77,4 +77,9 @@ public class SQLoggerKernel
    {
       return s_sqlLogCounts;
    }
+
+   public static Exception deleteAllLogs()
+   {
+      return s_sqLogWriterSingleton.deleteAllLogs();
+   }
 }

@@ -6,6 +6,11 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
+https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108
+  SQuirreL's logs window now offers buttons to open the logs directory and
+  to delete all existing logs.
+  Info: To open SQuirreL's logs window go to menu Windows --> View SQuirreL logs.
+
 SQuirreL's status bar offer's to open SQuirreL's user or home directory in file manager.
 
 https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108

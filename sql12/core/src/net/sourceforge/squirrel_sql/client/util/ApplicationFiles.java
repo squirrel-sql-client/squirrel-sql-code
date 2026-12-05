@@ -278,22 +278,27 @@ public class ApplicationFiles
       return new File(_userSettingsDir + File.separator + "editWhereCols.xml");
    }
 
+   public File getExecutionLogDir()
+   {
+      final String logDirPath = getExecutionLogDirPathName();
+      return new File(logDirPath);
+   }
    /**
     * @return file to log execution information to.
     */
    public File getExecutionLogFile()
    {
-      final String dirPath = _userSettingsDir + File.separator + "logs";
+      final String logDirPath = getExecutionLogDirPathName();
       final String logBaseName = "squirrel-sql.log";
 
       if (needExecutionLogCleanup)
       {
          // first time through this method in program, so go cleanup
          // old log files
-         deleteOldFiles(dirPath, logBaseName);
+         deleteOldFiles(logDirPath, logBaseName);
          needExecutionLogCleanup = false;
       }
-      return new File(dirPath + File.separator + logBaseName);
+      return new File(logDirPath + File.separator + logBaseName);
    }
 
    /**
@@ -301,7 +306,7 @@ public class ApplicationFiles
     */
    public File getJDBCDebugLogFile()
    {
-      final String dirPath = _userSettingsDir + File.separator + "logs";
+      final String dirPath = getExecutionLogDirPathName();
       final String logBaseName = "jdbcdebug.log";
 
       if (needDebugLogCleanup)
@@ -314,13 +319,11 @@ public class ApplicationFiles
       return new File(dirPath + File.separator + logBaseName);
    }
 
-   /**
-    * @return file to log debug information to.
-    */
-//	public File getDebugLogFile()
-//	{
-//		return new File(_userSettingsDir + File.separator + "squirrel-sql-debug.log");
-//	}
+   private String getExecutionLogDirPathName()
+   {
+      return _userSettingsDir + File.separator + "logs";
+   }
+
 
    /**
     * @return serialized Vector containing history of SQL queries executed

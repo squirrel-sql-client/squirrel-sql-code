@@ -2,6 +2,7 @@ package net.sourceforge.squirrel_sql.fw.util.log;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
@@ -9,7 +10,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
 import net.sourceforge.squirrel_sql.client.ApplicationArguments;
 import net.sourceforge.squirrel_sql.client.util.ApplicationFiles;
 import net.sourceforge.squirrel_sql.fw.util.Utilities;
@@ -94,6 +94,23 @@ public class SQLogWriter
          e.printStackTrace();
       }
    }
+
+   public Exception deleteAllLogs()
+   {
+      try
+      {
+         for(Path path : Files.list(new ApplicationFiles().getExecutionLogDir().toPath()).toList())
+         {
+            Files.delete(path);
+         }
+         return null;
+      }
+      catch(Exception e)
+      {
+         return e;
+      }
+   }
+
 
    private String getClassName(Class clazz)
    {
