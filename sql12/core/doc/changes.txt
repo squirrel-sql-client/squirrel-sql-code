@@ -6,6 +6,9 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
+Right mouse menu of UI tables:
+  The copy column names menu item can now be configured to copy column names qualified.
+
 https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108
   SQuirreL's logs window now offers buttons to open the logs directory and
   to delete all existing logs.

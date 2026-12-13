@@ -193,7 +193,7 @@ public final class DataSetViewerTable extends JTable
       StringBuffer messageBuffer = new StringBuffer();
 
       int modelIndex = getColumnModel().getColumn(col).getModelIndex();
-      ColumnDisplayDefinition colDef = _dataSetViewerTablePanel.getColumnDefinitions()[modelIndex];
+      ColumnDisplayDefinition colDef = _dataSetViewerTablePanel.getColumnDisplayDefinitions()[modelIndex];
 
       Object newValueObject =
             CellComponentFactory.validateAndConvert(colDef, getValueAt(row, col), (String) newValueString, messageBuffer);
@@ -398,7 +398,7 @@ public final class DataSetViewerTable extends JTable
 
          if (RowNumberTableColumn.ROW_NUMBER_MODEL_INDEX != modelIndex)
          {
-            ColumnDisplayDefinition colDefs[] = _dataSetViewerTablePanel.getColumnDefinitions();
+            ColumnDisplayDefinition colDefs[] = _dataSetViewerTablePanel.getColumnDisplayDefinitions();
             CellDataDialogHandler.showDialog(this, colDefs[modelIndex], evt, _dataSetViewerTablePanel.isTableEditable());
          }
       }

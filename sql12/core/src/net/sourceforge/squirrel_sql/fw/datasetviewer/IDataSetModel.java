@@ -31,7 +31,7 @@ public interface IDataSetModel extends IDataSetViewer
 	 *
 	 * @return	Column definitions.
 	 */
-	ColumnDisplayDefinition[] getColumnDefinitions();
+	ColumnDisplayDefinition[] getColumnDisplayDefinitions();
 
 	/**
 	 * Return number of rows in model.

@@ -31,7 +31,6 @@ import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
-
 import net.sourceforge.squirrel_sql.client.session.DataModelImplementationDetails;
 import net.sourceforge.squirrel_sql.client.session.ISession;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.CellComponentFactory;
@@ -87,7 +86,7 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 	 */
 	public boolean isColumnEditable(int col, Object originalValue)
 	{
-		if (getColDefs() == null)
+      if (getColumnDisplayDefinitions() == null)
 			return false;	// cannot edit something that we do not know anything about
 
 		if(RowNumberTableColumn.ROW_NUMBER_MODEL_INDEX == col)
@@ -97,7 +96,7 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		if ( ((IDataSetUpdateableTableModel)getUpdateableModel()).getRowidCol() == col)
 			return false;
 
-		return CellComponentFactory.isEditableInCell(getColDefs()[col], originalValue);
+      return CellComponentFactory.isEditableInCell(getColumnDisplayDefinitions()[col], originalValue);
 	}
 	
 	/**
@@ -111,11 +110,11 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		// we need to table column model to be able to add CellEditors to the
 		// individual columns
 		cellPopupMenu = new TablePopupMenu(getUpdateableModel(), this, table);
-		
-		for (int i = 0; i < getColDefs().length; i++) {
+
+      for (int i = 0; i < getColumnDisplayDefinitions().length; i++) {
 			// use factory to get the appropriate editor
-			DefaultCellEditor editor =
-				CellComponentFactory.getInCellEditor(table, getColDefs()[i]);
+         DefaultCellEditor editor =
+				CellComponentFactory.getInCellEditor(table, getColumnDisplayDefinitions()[i]);
 			
 			// add right-click menu to cell editor
 			editor.getComponent().addMouseListener(
@@ -207,7 +206,7 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		if(oldValue != null && newValue != null)
 		{
 			// ask the DataType object if the two values are the same
-			if(CellComponentFactory.areEqual(getColDefs()[col], oldValue, newValue))
+         if(CellComponentFactory.areEqual(getColumnDisplayDefinitions()[col], oldValue, newValue))
 			{
 				return new int[0];   // the caller does not need to know that nothing happened
 			}
@@ -220,7 +219,7 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		// conditions in the current DB
 		if (getUpdateableModelReference() != null)
 		{
-			message = ((IDataSetUpdateableTableModel) getUpdateableModelReference()).getWarningOnCurrentData(getRow(row), getColDefs(), col, oldValue);
+         message = ((IDataSetUpdateableTableModel) getUpdateableModelReference()).getWarningOnCurrentData(getRow(row), getColumnDisplayDefinitions(), col, oldValue);
 		}
 
 		if (message != null)
@@ -245,7 +244,7 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		// conditions in the DB as it will be after doing the update
 		if (getUpdateableModelReference() != null)
 		{
-			message = ((IDataSetUpdateableTableModel) getUpdateableModelReference()). getWarningOnProjectedUpdate(getRow(row), getColDefs(), col, newValue);
+         message = ((IDataSetUpdateableTableModel) getUpdateableModelReference()). getWarningOnProjectedUpdate(getRow(row), getColumnDisplayDefinitions(), col, newValue);
 		}
 
 		if(message != null)
@@ -273,7 +272,7 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		// (Since the table is supposed to be editable, we should have an
 		// IDataSetUpdateableTableModel object set in our super class.)
 
-		message = ((IDataSetUpdateableTableModel)getUpdateableModelReference()). updateTableComponent(getRow(row), getColDefs(), col, oldValue, newValue);
+      message = ((IDataSetUpdateableTableModel)getUpdateableModelReference()). updateTableComponent(getRow(row), getColumnDisplayDefinitions(), col, oldValue, newValue);
 
 		if (message != null)
 		{
@@ -294,9 +293,9 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		// more than once, we need to tell the caller to update all columns.
 		// Otherwise generation of where clauses for further editing will fail.
 		ArrayList<Integer> buf = new ArrayList<Integer>();
-		for (int i = 0; i < getColDefs().length; i++)
+      for (int i = 0; i < getColumnDisplayDefinitions().length; i++)
 		{
-			if(getColDefs()[i].getFullTableColumnName().equalsIgnoreCase(getColDefs()[col].getFullTableColumnName()))
+         if(getColumnDisplayDefinitions()[i].getFullTableColumnName().equalsIgnoreCase(getColumnDisplayDefinitions()[col].getFullTableColumnName()))
 			{
 				buf.add(Integer.valueOf(i));
 			}
@@ -357,15 +356,15 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		// the indexes that we have are indexes in the SortableTableModel.
 		SortableTableModel tableModel = (SortableTableModel)((JTable)getComponent()).getModel();
 
-		Object[][] rowData = new Object[rows.length][getColDefs().length];
+      Object[][] rowData = new Object[rows.length][getColumnDisplayDefinitions().length];
 		for (int i=0; i<rows.length; i++) {
-			for (int j = 0; j< getColDefs().length; j++)
+         for (int j = 0; j< getColumnDisplayDefinitions().length; j++)
 				rowData[i][j] = tableModel.getValueAt(rows[i],j);
 		}
 		
 		// tell creator to delete from DB
-		String message = 
-			((IDataSetUpdateableTableModel)getUpdateableModel()).deleteRows(rowData, getColDefs());
+      String message =
+			((IDataSetUpdateableTableModel)getUpdateableModel()).deleteRows(rowData, getColumnDisplayDefinitions());
 
 		if (message != null)
 		{
@@ -407,23 +406,23 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 		Component comp = SwingUtilities.getRoot(table);
 
 		// get the default values from the DB for the table columns
-		String[] dbDefaultValues = 
+      String[] dbDefaultValues =
 			((IDataSetUpdateableTableModel)getUpdateableModelReference()).
-				getDefaultValues(getColDefs());
+				getDefaultValues(getColumnDisplayDefinitions());
 		
 		// based on defaults from DB, get the default object instance
 		// for each column
 		Object[] initialValues = new Object[dbDefaultValues.length];
 		for (int i=0; i< initialValues.length; i++) {
-			initialValues[i] = CellComponentFactory.getDefaultValue(
-				getColDefs()[i], dbDefaultValues[i]);
+         initialValues[i] = CellComponentFactory.getDefaultValue(
+					getColumnDisplayDefinitions()[i], dbDefaultValues[i]);
 		}
 
 		// The following only works if SwingUtilities.getRoot(table) returns
 		// and instanceof BaseMDIParentFrame.
 		// If SwingTUilities.getRoot(table) returns and instance of Dialog or
 		// Frame, then other code must be used.
-		RowDataInputFrame rdif = new RowDataInputFrame( table, getColDefs(), initialValues, this);
+      RowDataInputFrame rdif = new RowDataInputFrame(table, getColumnDisplayDefinitions(), initialValues, this);
 //		((IMainFrame)comp).addInternalFrame(rdif, false);
 //		rdif.setLayer(JLayeredPane.POPUP_LAYER);
 		rdif.pack();
@@ -472,9 +471,9 @@ public class DataSetViewerEditableTablePanel extends DataSetViewerTablePanel
 	 */
 	protected String insertRow(Object[] values) {
 
-		String message = 
+      String message =
 			((IDataSetUpdateableTableModel)getUpdateableModelReference()).
-				insertRow(values, getColDefs());
+				insertRow(values, getColumnDisplayDefinitions());
 		
 		if (message != null) {
 			// there was a problem inserting into the DB

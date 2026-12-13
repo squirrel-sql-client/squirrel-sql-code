@@ -19,7 +19,6 @@ package net.sourceforge.squirrel_sql.fw.datasetviewer;
  */
 
 import javax.swing.JComponent;
-
 import net.sourceforge.squirrel_sql.client.session.DataModelImplementationDetails;
 import net.sourceforge.squirrel_sql.client.session.ISession;
 import net.sourceforge.squirrel_sql.fw.util.IMessageHandler;
@@ -62,7 +61,7 @@ public interface IDataSetViewer
 	 *
 	 * @return the column headings to use.
 	 */
-	ColumnDisplayDefinition[] getColumnDefinitions();
+	ColumnDisplayDefinition[] getColumnDisplayDefinitions();
 
 	void show(IDataSet ds) throws DataSetException;
 

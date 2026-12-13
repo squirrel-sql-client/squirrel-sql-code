@@ -18,13 +18,12 @@ package net.sourceforge.squirrel_sql.fw.datasetviewer;
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+import javax.swing.DefaultCellEditor;
 import net.sourceforge.squirrel_sql.client.session.DataModelImplementationDetails;
 import net.sourceforge.squirrel_sql.client.session.ISession;
 import net.sourceforge.squirrel_sql.fw.util.IMessageHandler;
 import net.sourceforge.squirrel_sql.fw.util.log.ILogger;
 import net.sourceforge.squirrel_sql.fw.util.log.LoggerController;
-
-import javax.swing.DefaultCellEditor;
 
 /**
  * This provides base behaviour for implemtations of <TT>IDataSetViewerDestination</TT>.
@@ -81,7 +80,7 @@ public abstract class BaseDataSetViewerDestination implements IDataSetViewer
 	 *
 	 * @return the column definitions to use.
 	 */
-	public ColumnDisplayDefinition[] getColumnDefinitions()
+	public ColumnDisplayDefinition[] getColumnDisplayDefinitions()
 	{
 		return _colDefs;
 	}
@@ -239,16 +238,5 @@ public abstract class BaseDataSetViewerDestination implements IDataSetViewer
 	protected void setCurrentCellEditor(DefaultCellEditor currentCellEditor)
 	{
 		this.currentCellEditor = currentCellEditor;
-	}
-
-	/** Column definitions. */
-	protected ColumnDisplayDefinition[] getColDefs()
-	{
-		return _colDefs;
-	}
-
-	protected void setColDefs(ColumnDisplayDefinition[] colDefs)
-	{
-		_colDefs = colDefs;
 	}
 }

@@ -18,16 +18,16 @@ package net.sourceforge.squirrel_sql.fw.datasetviewer;
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.sql.Types;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.CellComponentFactory;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.DataTypeDate;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.DataTypeGeneral;
 import net.sourceforge.squirrel_sql.fw.dialects.DialectType;
 import org.apache.commons.lang3.StringUtils;
 
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.SQLException;
-import java.sql.Types;
 /**
  * This defines the display information for a column.
  *
@@ -265,7 +265,9 @@ public class ColumnDisplayDefinition
 	        
 	        init(displayWidth, fullTableColumnName, columnName, columnLabel, sqlType, 
 	             sqlTypeName, isNullable, columnSize, precision, scale,
-	             isSigned, isCurrency, isAutoIncrement, dialectType);	    
+	             isSigned, isCurrency, isAutoIncrement, dialectType);
+
+			_resultMetaDataTable = ResultMetaDataTableCreator.createResultSetMetaDataTable(md, idx);
 		}
 	
 	

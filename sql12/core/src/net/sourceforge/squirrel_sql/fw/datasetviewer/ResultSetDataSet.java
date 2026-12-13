@@ -28,7 +28,6 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
-
 import net.sourceforge.squirrel_sql.fw.dialects.DialectType;
 import net.sourceforge.squirrel_sql.fw.sql.JDBCTypeMapper;
 import net.sourceforge.squirrel_sql.fw.sql.ResultSetReader;
@@ -426,40 +425,22 @@ public class ResultSetDataSet implements IDataSet
          int columnType = fixColumnType(columnName, baseColumnType, columnTypeName, _dialectType);
 
          columnDefs[i] = new ColumnDisplayDefinition(computeWidths ? colWidths[i] : Math.min(md.getColumnDisplaySize(idx), 1000),
-               fullTableName + ":" + md.getColumnLabel(idx),
-               columnName,
-               md.getColumnLabel(idx),
-               columnType,
-               columnTypeName,
-               isNullable,
-               md.getColumnDisplaySize(idx),
-               precis,
-               md.getScale(idx),
-               isSigned,
-               isCurrency,
-               isAutoIncrement,
-               _dialectType,
-               createResultSetMetaDataTable(md, idx));
+                                                     fullTableName + ":" + md.getColumnLabel(idx),
+                                                     columnName,
+                                                     md.getColumnLabel(idx),
+                                                     columnType,
+                                                     columnTypeName,
+                                                     isNullable,
+                                                     md.getColumnDisplaySize(idx),
+                                                     precis,
+                                                     md.getScale(idx),
+                                                     isSigned,
+                                                     isCurrency,
+                                                     isAutoIncrement,
+                                                     _dialectType,
+                                                     ResultMetaDataTableCreator.createResultSetMetaDataTable(md, idx));
       }
       return columnDefs;
-   }
-
-   private ResultMetaDataTable createResultSetMetaDataTable(ResultSetMetaData md, int idx)
-   {
-      try
-      {
-         if (StringUtilities.isEmpty(md.getTableName(idx)))
-         {
-            return null;
-         }
-
-         return new ResultMetaDataTable(StringUtilities.emptyToNull(md.getCatalogName(idx)), StringUtilities.emptyToNull(md.getSchemaName(idx)), md.getTableName(idx));
-      }
-      catch (Exception e)
-      {
-         s_log.error("Failed to get table info from ResultSetMetaData.", e);
-         return null;
-      }
    }
 
 

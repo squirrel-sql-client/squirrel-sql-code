@@ -35,7 +35,6 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
-
 import net.sourceforge.squirrel_sql.client.Main;
 import net.sourceforge.squirrel_sql.client.session.DataModelImplementationDetails;
 import net.sourceforge.squirrel_sql.client.session.ISession;
@@ -246,7 +245,7 @@ public class DataSetViewerTablePanel extends BaseDataSetViewerDestination implem
 
    public FindService createFindService()
    {
-      return new DefaultFindService(_table, getColumnDefinitions());
+      return new DefaultFindService(_table, getColumnDisplayDefinitions());
    }
 
 
@@ -326,7 +325,7 @@ public class DataSetViewerTablePanel extends BaseDataSetViewerDestination implem
 	public boolean needToReRead(int col, Object originalValue)
 	{
 		// call the DataType object for this column and have it check the current value
-		return CellComponentFactory.needToReRead(getColDefs()[col], originalValue);
+		return CellComponentFactory.needToReRead(getColumnDisplayDefinitions()[col], originalValue);
 	}
 	
 	/**
@@ -341,7 +340,7 @@ public class DataSetViewerTablePanel extends BaseDataSetViewerDestination implem
 			return values[col];
 		}
 
-		return ((IDataSetUpdateableTableModel)_updateableModel).reReadDatum(values, getColDefs(), col, message);
+		return ((IDataSetUpdateableTableModel)_updateableModel).reReadDatum(values, getColumnDisplayDefinitions(), col, message);
 	}
 	
 	/**

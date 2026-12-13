@@ -64,7 +64,6 @@ import net.sourceforge.squirrel_sql.fw.gui.action.showdistinctvalues.ShowDistinc
 import net.sourceforge.squirrel_sql.fw.gui.action.wikiTable.CopyWikiTableActionFactory;
 import net.sourceforge.squirrel_sql.fw.gui.action.wikiTable.ICopyWikiTableActionFactory;
 import net.sourceforge.squirrel_sql.fw.gui.switchablemenu.SwitchableMenuCtrl;
-import net.sourceforge.squirrel_sql.fw.gui.switchablemenu.SwitchableMenuCtrlListener;
 import net.sourceforge.squirrel_sql.fw.gui.table.ButtonTableHeader;
 import net.sourceforge.squirrel_sql.fw.resources.ResourceUtil;
 import net.sourceforge.squirrel_sql.fw.util.StringManager;
@@ -130,7 +129,9 @@ public class TablePopupMenu extends BasePopupMenu
 	private DataSetViewerTablePanel _dataSetViewerTablePanel;
 	
 	private ICopyWikiTableActionFactory copyWikiTableActionFactory = CopyWikiTableActionFactory.getInstance();
-	private SwitchableMenuCtrl _copyAsWhereAndOrMenuCtrl;
+
+	private SwitchableMenuCtrl<WhereClauseKeyWord> _copyAsWhereAndOrMenuCtrl;
+	private SwitchableMenuCtrl<CopyColumnHeaderVariant> _copyColumnHeaderMenuCtrl;
 
 
 	/**
@@ -169,15 +170,19 @@ public class TablePopupMenu extends BasePopupMenu
 
 		addAction(_copyInStatement);
 
-		_copyAsWhereAndOrMenuCtrl = new SwitchableMenuCtrl(addParentMenu(_copyWhereStatement),
-																			WhereClauseKeyWord.values(),
-																			(SwitchableMenuCtrlListener<WhereClauseKeyWord>) option -> onWhereClauseKeyWordSelected(option));
-
+		_copyAsWhereAndOrMenuCtrl = new SwitchableMenuCtrl<>(addParentMenu(_copyWhereStatement),
+																			  WhereClauseKeyWord.values(),
+                                                           option -> onWhereClauseKeyWordSelected(option));
 		_copyAsWhereAndOrMenuCtrl.setSelectedOption(WhereClauseKeyWord.getSelected());
 
 		addAction(_copyUpdateStatement);
       addAction(_copyInsertStatement);
-      addAction(_copyColumnHeader);
+
+		_copyColumnHeaderMenuCtrl = new SwitchableMenuCtrl<>(addParentMenu(_copyColumnHeader),
+																			  CopyColumnHeaderVariant.values(),
+																			  option -> onCopyColumnHeader(option, _copyColumnHeader.getCurrentTableClickPosition()));
+		_copyColumnHeaderMenuCtrl.setSelectedOption(CopyColumnHeaderVariant.getSelected());
+
 		addAction(_copySelectedRowsToOwnWindow);
 
 		if (null != _session)
@@ -252,11 +257,18 @@ public class TablePopupMenu extends BasePopupMenu
 		addAction(_print);
 	}
 
-	private void onWhereClauseKeyWordSelected(WhereClauseKeyWord option)
+   private void onWhereClauseKeyWordSelected(WhereClauseKeyWord option)
    {
 		WhereClauseKeyWord.setSelected(option);
 		new TableCopySwitchableWhereAndOrCommand(_dataSetViewerTablePanel.getTable(), _session, option).execute();
    }
+
+	private void onCopyColumnHeader(CopyColumnHeaderVariant copyColumnHeaderVariant, TableClickPosition currentTableClickPosition)
+	{
+		CopyColumnHeaderVariant.setSelected(copyColumnHeaderVariant);
+		new TableCopyColumnHeaderCommand(_dataSetViewerTablePanel, copyColumnHeaderVariant, currentTableClickPosition).execute();
+	}
+
 
 	private void addMenuItem(JMenuItem menuItem)
 	{
@@ -481,16 +493,25 @@ public class TablePopupMenu extends BasePopupMenu
 			super(s_stringMgr.getString("TablePopupMenu.copycolumnheader"));
 		}
 
+		/**
+		 * Empty as work is done by {@link #onCopyColumnHeader(CopyColumnHeaderVariant, TableClickPosition)}.
+		 * I.e. this action exists for shortcut configuration only.
+		 */
 		public void actionPerformed(ActionEvent evt)
 		{
-			new TableCopyColumnHeaderCommand(_dataSetViewerTablePanel, _currentTableClickPosition).execute();
+			//new TableCopyColumnHeaderCommand(_dataSetViewerTablePanel, _currentTableClickPosition).execute();
 		}
 
 		public void setCurrentTableClickPosition(TableClickPosition tableClickPosition)
 		{
 			_currentTableClickPosition = tableClickPosition;
 		}
-	}
+
+      public TableClickPosition getCurrentTableClickPosition()
+      {
+         return _currentTableClickPosition;
+      }
+   }
 
 	private class CopySelectedRowsToOwnWindowAction extends BaseAction
 	{

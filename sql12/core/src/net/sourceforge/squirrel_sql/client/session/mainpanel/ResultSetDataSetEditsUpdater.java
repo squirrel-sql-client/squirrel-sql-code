@@ -1,12 +1,11 @@
 package net.sourceforge.squirrel_sql.client.session.mainpanel;
 
+import java.util.ArrayList;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.DataSetViewerEditableTablePanel;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.IDataSetViewer;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.ResultSetDataSet;
 import net.sourceforge.squirrel_sql.fw.util.log.ILogger;
 import net.sourceforge.squirrel_sql.fw.util.log.LoggerController;
-
-import java.util.ArrayList;
 
 public class ResultSetDataSetEditsUpdater
 {
@@ -26,9 +25,9 @@ public class ResultSetDataSetEditsUpdater
 
       DataSetViewerEditableTablePanel source = (DataSetViewerEditableTablePanel) sourceEditedDataSetViewer;
 
-      if(source.getColumnDefinitions().length != targetResultSetDataSet.getColumnCount())
+      if(source.getColumnDisplayDefinitions().length != targetResultSetDataSet.getColumnCount())
       {
-         s_log.error(new IllegalArgumentException("Number of source columns (" + source.getColumnDefinitions().length + ")" +
+         s_log.error(new IllegalArgumentException("Number of source columns (" + source.getColumnDisplayDefinitions().length + ")" +
                " does not match number of target columns (" + targetResultSetDataSet.getColumnCount() + "). No updates done!"));
 
          return;
