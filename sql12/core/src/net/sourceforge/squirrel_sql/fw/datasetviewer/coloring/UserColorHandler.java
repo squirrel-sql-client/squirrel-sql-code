@@ -1,15 +1,14 @@
 package net.sourceforge.squirrel_sql.fw.datasetviewer.coloring;
 
-import net.sourceforge.squirrel_sql.fw.datasetviewer.DataSetViewerTable;
-import net.sourceforge.squirrel_sql.fw.gui.action.colorrows.ColorSelectionType;
-import net.sourceforge.squirrel_sql.fw.util.Utilities;
-
 import java.awt.Color;
 import java.awt.Point;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
+import net.sourceforge.squirrel_sql.fw.datasetviewer.DataSetViewerTable;
+import net.sourceforge.squirrel_sql.fw.gui.action.colorrows.ColorSelectionType;
+import net.sourceforge.squirrel_sql.fw.util.Utilities;
 
 public class UserColorHandler
 {
@@ -40,9 +39,9 @@ public class UserColorHandler
             return _colorByRow.get(modelRow);
          }
 
-         for (int col : _dataSetViewerTable.getSelectedColumns())
+         for (int viewCol : _dataSetViewerTable.getSelectedColumns())
          {
-            _readBufferPoint.x = col;
+            _readBufferPoint.x = _dataSetViewerTable.getButtonTableHeader().getModelColumnIndex(viewCol);
             _readBufferPoint.y = modelRow;
 
             if(null != _colorByCell.get(_readBufferPoint))
@@ -106,15 +105,16 @@ public class UserColorHandler
             _colorByRow.remove(modelRow);
          }
 
-         for (Integer col : _dataSetViewerTable.getSelectedColumns())
+         for (Integer viewCol : _dataSetViewerTable.getSelectedColumns())
          {
+            int modelCol = _dataSetViewerTable.getButtonTableHeader().getModelColumnIndex(viewCol);
             if (null == newColor)
             {
-               _colorByCell.remove(new Point(col, modelRow));
+               _colorByCell.remove(new Point(modelCol, modelRow));
             }
             else
             {
-               _colorByCell.put(new Point(col, modelRow), newColor);
+               _colorByCell.put(new Point(modelCol, modelRow), newColor);
             }
          }
       }
@@ -122,7 +122,7 @@ public class UserColorHandler
       _dataSetViewerTable.repaint();
    }
 
-   public Color getBackground(int column, int viewRow, boolean isSelected)
+   public Color getBackground(int viewCol, int viewRow, boolean isSelected)
    {
       if(0 == _colorByRow.size() && 0 == _colorByCell.size())
       {
@@ -131,8 +131,9 @@ public class UserColorHandler
       }
 
       int modelRow = _dataSetViewerTable.getSortableTableModel().transformToModelRow(viewRow);
+      int modelCol = _dataSetViewerTable.getButtonTableHeader().getModelColumnIndex(viewCol);
 
-      _readBufferPoint.x = column;
+      _readBufferPoint.x = modelCol;
       _readBufferPoint.y = modelRow;
       final Color cellColor = _colorByCell.get(_readBufferPoint);
 

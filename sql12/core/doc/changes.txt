@@ -36,6 +36,9 @@ https://github.com/squirrel-sql-client/squirrel-sql-code/issues/108
 
 Bug fixes:
 
+UI-Tables: Coloring selected cells via right mouse menu didn't work correctly,
+  when columns where moved.
+
 Informix Plugin: Fixed EDT violation when executing erroneous SQL.
 
 Keyboard shortcuts for the functions "Mark duplicate values in columns" and

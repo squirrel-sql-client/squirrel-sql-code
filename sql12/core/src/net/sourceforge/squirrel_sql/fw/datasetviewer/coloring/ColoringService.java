@@ -2,7 +2,6 @@ package net.sourceforge.squirrel_sql.fw.datasetviewer.coloring;
 
 import java.awt.Color;
 import javax.swing.JTable;
-
 import net.sourceforge.squirrel_sql.fw.datasetviewer.DataSetViewerTable;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.RowNumberTableColumn;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.cellcomponent.CellRenderer;
@@ -37,9 +36,9 @@ public class ColoringService
       _nullValueColorHandler = new NullValueColorHandler(_dataSetViewerTable);
    }
 
-   public void colorCell(CellRenderer cellRenderer, IDataTypeComponent dataTypeObject, JTable table, Object value, boolean isSelected, boolean hasFocus, int rowIx, int columnIx)
+   public void colorCell(CellRenderer cellRenderer, IDataTypeComponent dataTypeObject, JTable table, Object value, boolean isSelected, boolean hasFocus, int viewRowIx, int viewColIx)
    {
-      if (RowNumberTableColumn.ROW_NUMBER_MODEL_INDEX ==  table.getColumnModel().getColumn(columnIx).getModelIndex())
+      if (RowNumberTableColumn.ROW_NUMBER_MODEL_INDEX ==  table.getColumnModel().getColumn(viewColIx).getModelIndex())
       {
          return;
       }
@@ -62,19 +61,19 @@ public class ColoringService
 
       ///////////////////////////////////////////////////////////////////////////////////////////////////////////
       // When adjusting check getExcelExportRelevantColor(), too.
-      Color userColor = _userColorHandler.getBackground(columnIx, rowIx, isSelected);
+      Color userColor = _userColorHandler.getBackground(viewColIx, viewRowIx, isSelected);
       if(null != userColor)
       {
          customBackground = userColor;
       }
 
-      Color markDuplicateBackground = _markDuplicatesHandler.getBackgroundForCell(rowIx, columnIx, value);
+      Color markDuplicateBackground = _markDuplicatesHandler.getBackgroundForCell(viewRowIx, viewColIx, value);
       if(null != markDuplicateBackground)
       {
          customBackground = markDuplicateBackground;
       }
 
-      Color findBackground = _findColorHandler.getBackgroundForCell(rowIx, columnIx);
+      Color findBackground = _findColorHandler.getBackgroundForCell(viewRowIx, viewColIx);
       if(null != findBackground)
       {
          customBackground = findBackground;
@@ -84,7 +83,7 @@ public class ColoringService
 
       if(null != _coloringCallback)
       {
-         Color buf = _coloringCallback.getCellColor(rowIx, columnIx, isSelected);
+         Color buf = _coloringCallback.getCellColor(viewRowIx, viewColIx, isSelected);
 
          if(null != buf)
          {
