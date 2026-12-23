@@ -8,16 +8,39 @@ import java.util.Date;
  * {@code NON_NULL} serialization setting); all {@code null} represents SQL
  * {@code NULL}.
  *
- * @param primitive   {@code true} when the cell holds a primitive value
- *                    ({@code int}/{@code long}/{@code boolean}); {@code false}
- *                    for a textual value
- * @param stringValue the value when textual, else {@code null}
- * @param intValue    the value when an {@code int}, else {@code null}
- * @param longValue   the value when a {@code long}, else {@code null}
- * @param boolValue   the value when a {@code boolean}, else {@code null}
  */
-public record McpResultCell(boolean primitive, String stringValue, Integer intValue, Long longValue, Boolean boolValue, Date dateValue, Double doubleValue)
+public final class McpResultCell
 {
+   private final boolean _primitive;
+   private final String _stringValue;
+   private final Integer _intValue;
+   private final Long _longValue;
+   private final Boolean _boolValue;
+   private final Date _dateValue;
+   private final Double _doubleValue;
+
+   private boolean _aiCensored;
+
+   /**
+    * @param primitive   {@code true} when the cell holds a primitive value
+    *                    ({@code int}/{@code long}/{@code boolean}); {@code false}
+    *                    for a textual value
+    * @param stringValue the value when textual, else {@code null}
+    * @param intValue    the value when an {@code int}, else {@code null}
+    * @param longValue   the value when a {@code long}, else {@code null}
+    * @param boolValue   the value when a {@code boolean}, else {@code null}
+    */
+   public McpResultCell(boolean primitive, String stringValue, Integer intValue, Long longValue, Boolean boolValue, Date dateValue, Double doubleValue)
+   {
+      this._primitive = primitive;
+      this._stringValue = stringValue;
+      this._intValue = intValue;
+      this._longValue = longValue;
+      this._boolValue = boolValue;
+      this._dateValue = dateValue;
+      this._doubleValue = doubleValue;
+   }
+
    public static McpResultCell ofString(String value)
    {
       return new McpResultCell(false, value, null, null, null, null, null);
@@ -60,33 +83,116 @@ public record McpResultCell(boolean primitive, String stringValue, Integer intVa
       return new McpResultCell(false, null, null, null, null, null, value);
    }
 
-   public Object value()
+   public Object fetchValue()
    {
-      if(null != stringValue)
+      if(null != _stringValue)
       {
-         return stringValue;
+         return _stringValue;
       }
-      else if(null != intValue)
+      else if(null != _intValue)
       {
-         return intValue;
+         return _intValue;
       }
-      else if(null != longValue)
+      else if(null != _longValue)
       {
-         return longValue;
+         return _longValue;
       }
-      else if(null != boolValue)
+      else if(null != _boolValue)
       {
-         return boolValue;
+         return _boolValue;
       }
-      else if(null != dateValue)
+      else if(null != _dateValue)
       {
-         return dateValue;
+         return _dateValue;
       }
-      else if(null != doubleValue)
+      else if(null != _doubleValue)
       {
-         return doubleValue;
+         return _doubleValue;
       }
 
       return null;
+   }
+   public Boolean isPrimitive()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _primitive;
+   }
+
+   public String getStringValue()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _stringValue;
+   }
+
+   public Integer getIntValue()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _intValue;
+   }
+
+   public Long getLongValue()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _longValue;
+   }
+
+   public Boolean getBoolValue()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _boolValue;
+   }
+
+   public Date getDateValue()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _dateValue;
+   }
+
+   public Double getDoubleValue()
+   {
+      if(_aiCensored)
+      {
+         return null;
+      }
+
+      return _doubleValue;
+   }
+
+   public String getAiCensoredInfo()
+   {
+      if(_aiCensored)
+      {
+         return "Cell was censored for AI by SQuirreL user";
+      }
+      return null;
+   }
+
+   public void toggleCellAiCensored(boolean aiCensored)
+   {
+      _aiCensored = !_aiCensored;
    }
 }

@@ -238,6 +238,7 @@ public class SquirrelResources extends Resources
 		String MCP = "mcp";
 		String INFO = "info";
 		String RUN = "run";
+		String SECRET = "secret";
 		String EDIT_NOTE = "edit_note";
 		String EDIT_NOTE_CHECKED = "edit_note_checked";
 

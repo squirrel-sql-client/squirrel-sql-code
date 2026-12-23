@@ -6,6 +6,20 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
+Enhancement of SQuirreL-MCP (AI access to SQuirreL):
+  When SQuirreL users decide to approve any single MCP access an AI does
+  and previews the results of AI-SQL-executions
+  then SQuirreL now allows to censor any part of the SQL result.
+  See menu Session --> "Configure and run MCP ..." --> Check box "Approve AI calls"
+  --> Approve dialog --> button "Execute call"
+  --> New button with anonymous icon and tooltip "Toggle selected cells censored for AI"
+  -------------------------------
+  General note on SQuirreL's MCP:
+  -------------------------------
+  The main objective of SQuirreL's MCP is to give the SQuirreL user complete control
+  over which data the AI gets to see.
+
+
 Right mouse menu of UI tables:
   The copy column names menu item can now be configured to copy column names qualified.
 

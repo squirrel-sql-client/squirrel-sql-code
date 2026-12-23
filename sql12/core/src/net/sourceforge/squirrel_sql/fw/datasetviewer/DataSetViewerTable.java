@@ -51,7 +51,7 @@ public final class DataSetViewerTable extends JTable
 
    private ColoringService _coloringService;
    private FontService _fontService;
-
+   private ForegroundService _foregroundService;
 
    DataSetViewerTable(DataSetViewerTablePanel dataSetViewerTablePanel, IDataSetViewAccess dataSetViewAccess, IDataSetUpdateableModel dataSetUpdateableModel, int listSelectionMode, ISession session)
    {
@@ -81,6 +81,7 @@ public final class DataSetViewerTable extends JTable
       // Do in the end of constructor as we pass this as parameter.
       _coloringService = new ColoringService(this);
       _fontService = new FontService(this);
+      _foregroundService = new ForegroundService(this);
    }
 
 
@@ -285,6 +286,7 @@ public final class DataSetViewerTable extends JTable
          CellRenderer tableCellRenderer = CellComponentFactory.getTableCellRenderer(colDefs[i]);
          tableCellRenderer.setColoringService(_coloringService);
          tableCellRenderer.setFontService(_fontService);
+         tableCellRenderer.setForegroundService(_foregroundService);
 
 
          ExtTableColumn col = new ExtTableColumn(i, colWidth, tableCellRenderer, null);
@@ -417,6 +419,11 @@ public final class DataSetViewerTable extends JTable
    public FontService getFontService()
    {
       return _fontService;
+   }
+
+   public ForegroundService getForegroundService()
+   {
+      return _foregroundService;
    }
 
    public void scrollToVisible(int viewRow, int viewCol)

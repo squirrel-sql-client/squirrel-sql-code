@@ -272,6 +272,7 @@ public class SortableTableModel extends AbstractTableModel
 	 * When the table is sorted table methods like getSelectedRow() return row indices that
 	 * correspond to the view not to the model. This method transforms the view index to
 	 * the model index.
+	 * See also {@link #transformToViewRow} and {@link ButtonTableHeader#getViewColumnIndex(int)}.
 	 * @param viewRow The view row index.
 	 * @return The model row index. -1 if no model index corresponding to row was found.
 	 */
@@ -292,6 +293,7 @@ public class SortableTableModel extends AbstractTableModel
 	 *
 	 * Note: This method is more expensive than {@link #transformToModelRow(int)}
 	 *
+	 * See also {@link #transformToModelRow} and {@link ButtonTableHeader#getViewColumnIndex(int)}.
 	 * @param modelRow The model row index.
 	 * @return The view row index. -1 if no view index corresponding to row was found.
 	 */

@@ -4,7 +4,6 @@ import java.awt.Frame;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.JFrame;
-
 import net.sourceforge.squirrel_sql.client.Main;
 import net.sourceforge.squirrel_sql.client.resources.SquirrelResources;
 import net.sourceforge.squirrel_sql.client.session.ISQLEntryPanel;
@@ -42,6 +41,8 @@ public class McpCallApproveCtrl
    private String _userToAiDisapproveResponse;
    private PreviousTextsAiDisapprovalMessages _previousTextsProvider = new PreviousTextsAiDisapprovalMessages();
 
+   private final McpAiCensor _mcpAiCensor;
+
    public McpCallApproveCtrl(McpCallExecutor callExecutor, String call, McpUiProps mcpUiProps, ISession session, Frame owningFrame)
    {
       _mcpUiProps = mcpUiProps;
@@ -65,6 +66,8 @@ public class McpCallApproveCtrl
 
       _mcpCallApproveDlg.btnApprove.addActionListener(e -> onApprove(true));
       _mcpCallApproveDlg.btnDisapprove.addActionListener(e -> onApprove(false));
+
+      _mcpAiCensor = new McpAiCensor(_mcpCallApproveDlg.btnCensor);
 
       GUIUtils.enableCloseByEscape(_mcpCallApproveDlg);
 
@@ -155,6 +158,8 @@ public class McpCallApproveCtrl
             //mcpExecuteQueryResult.resultTab().setBorder(BorderFactory.createLineBorder(Color.red, 5));
             mcpExecuteQueryResult.resultTab().prepareMcpApproveDisplay();
             _mcpCallApproveDlg.displaySqlQueryExecutionUI(mcpExecuteQueryResult.resultTab());
+
+            _mcpAiCensor.init(mcpExecuteQueryResult);
          }
       });
 

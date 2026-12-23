@@ -4,7 +4,6 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
 import net.sourceforge.squirrel_sql.client.session.SqlPanelExecutionFuture;
 import net.sourceforge.squirrel_sql.client.session.SqlPanelExecutionFutureApprovalListener;
 import net.sourceforge.squirrel_sql.client.session.SqlPanelExecutionResult;
@@ -85,7 +84,7 @@ public class McpQueryExecuter
             switch(metaData.get(i).sqlType())
             {
                case Types.INTEGER -> cellsOfRow.add(McpResultCell.ofInt(getIntValue(row[i])));
-               case Types.BIGINT -> cellsOfRow.add(McpResultCell.ofInt(getIntValue(row[i])));
+               case Types.BIGINT -> cellsOfRow.add(McpResultCell.ofLong(getLongValue(row[i])));
                case Types.SMALLINT -> cellsOfRow.add(McpResultCell.ofInt(getIntValue(row[i])));
                case Types.TINYINT -> cellsOfRow.add(McpResultCell.ofInt(getIntValue(row[i])));
                case Types.DOUBLE -> cellsOfRow.add(McpResultCell.ofDouble(getDoubleValue(row[i])));
@@ -126,5 +125,15 @@ public class McpQueryExecuter
       }
 
       return ((Number) cell).intValue();
+   }
+
+   private static Long getLongValue(Object cell)
+   {
+      if(null == cell)
+      {
+         return null;
+      }
+
+      return ((Number) cell).longValue();
    }
 }

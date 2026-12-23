@@ -14,7 +14,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
-
 import net.sourceforge.squirrel_sql.client.Main;
 import net.sourceforge.squirrel_sql.client.resources.SquirrelResources;
 import net.sourceforge.squirrel_sql.client.session.ISQLEntryPanel;
@@ -31,6 +30,7 @@ public class McpCallApproveDlg extends JDialog
    private final ComponentAdapter _disabledDividerLocationAdjustor;
    JButton btnEditAIResponseMessage;
    JButton btnRun;
+   JButton btnCensor;
    JButton btnFindInResult;
    final JButton btnDisapprove = new JButton(s_stringMgr.getString("McpCallApproveDlg.disapprove"));
    final JButton btnApprove = new JButton(s_stringMgr.getString("McpCallApproveDlg.approve"));
@@ -108,18 +108,23 @@ public class McpCallApproveDlg extends JDialog
       ret.add(GUIUtils.styleAsToolbarButton(btnRun, true, true, btnFormat.getPreferredSize().height), gbc);
 
       gbc = new GridBagConstraints(3,0,1,1,0,0,GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(0,5,0,0),0,0);
+      btnCensor = new JButton(Main.getApplication().getResources().getIcon(SquirrelResources.IImageNames.SECRET));
+      btnCensor.setToolTipText(s_stringMgr.getString("McpCallApproveDlg.censor.tooltip"));
+      ret.add(GUIUtils.styleAsToolbarButton(btnCensor, true, true, btnFormat.getPreferredSize().height), gbc);
+
+      gbc = new GridBagConstraints(4,0,1,1,0,0,GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(0,20,0,0),0,0);
       btnFindInResult = new JButton(Main.getApplication().getResources().getIcon(SquirrelResources.IImageNames.FIND));
       btnFindInResult.setToolTipText(s_stringMgr.getString("McpCallApproveDlg.findInResult"));
       btnFindInResult.setEnabled(false);
       ret.add(GUIUtils.styleAsToolbarButton(btnFindInResult, true, true, btnFormat.getPreferredSize().height), gbc);
 
-      gbc = new GridBagConstraints(4,0,1,1,1,0,GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(0,0,0,0),0,0);
+      gbc = new GridBagConstraints(5,0,1,1,1,0,GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL, new Insets(0,0,0,0),0,0);
       ret.add(new JPanel(), gbc);
 
-      gbc = new GridBagConstraints(5,0,1,1,0,0,GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(0,0,0,0),0,0);
+      gbc = new GridBagConstraints(6,0,1,1,0,0,GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(0,0,0,0),0,0);
       ret.add(btnDisapprove, gbc);
 
-      gbc = new GridBagConstraints(6,0,1,1,0,0,GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(0,5,0,0),0,0);
+      gbc = new GridBagConstraints(7,0,1,1,0,0,GridBagConstraints.WEST, GridBagConstraints.NONE, new Insets(0,5,0,0),0,0);
       ret.add(btnApprove, gbc);
 
       return ret;

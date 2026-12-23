@@ -90,6 +90,7 @@ public class ButtonTableHeader extends JTableHeader
    /**
     * Consider replacing by getTable().convertColumnIndexToView(modelColumnIx).
     * See {@link JTable#convertColumnIndexToView(int)}.
+    * See also {@link SortableTableModel#transformToModelRow(int)} and {@link SortableTableModel#transformToViewRow(int)}.
     */
    public int getViewColumnIndex(int modelColumnIx)
    {
@@ -102,6 +103,12 @@ public class ButtonTableHeader extends JTableHeader
       }
       return -1;
    }
+
+   public int getModelColumnIndex(int viewColumnIx)
+   {
+      return getTable().getColumnModel().getColumn(viewColumnIx).getModelIndex();
+   }
+
 
    public void setTable(JTable table)
    {

@@ -5,6 +5,7 @@ import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.FontService;
+import net.sourceforge.squirrel_sql.fw.datasetviewer.ForegroundService;
 import net.sourceforge.squirrel_sql.fw.datasetviewer.coloring.ColoringService;
 
 /**
@@ -14,6 +15,7 @@ import net.sourceforge.squirrel_sql.fw.datasetviewer.coloring.ColoringService;
  */
 public final class CellRenderer extends DefaultTableCellRenderer implements SquirrelTableCellRenderer
 {
+   private ForegroundService _foregroundService;
    private final IDataTypeComponent _dataTypeObject;
    private ColoringService _coloringService;
    private FontService _fontService;
@@ -53,9 +55,12 @@ public final class CellRenderer extends DefaultTableCellRenderer implements Squi
 
       if (null != _fontService)
       {
-
-
          _fontService.initCellFont(this, column);
+      }
+
+      if (null != _foregroundService)
+      {
+         _foregroundService.initCellForeground(this, row, column);
       }
 
       BlobClobLoadCheck.check(_dataTypeObject, table, value, isSelected, hasFocus, row, column);
@@ -98,5 +103,10 @@ public final class CellRenderer extends DefaultTableCellRenderer implements Squi
    public void setFontService(FontService fontService)
    {
       _fontService = fontService;
+   }
+
+   public void setForegroundService(ForegroundService foregroundService)
+   {
+      _foregroundService = foregroundService;
    }
 }

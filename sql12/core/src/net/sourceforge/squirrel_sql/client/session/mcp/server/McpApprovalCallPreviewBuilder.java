@@ -1,7 +1,6 @@
 package net.sourceforge.squirrel_sql.client.session.mcp.server;
 
 import java.util.ArrayList;
-
 import net.sourceforge.squirrel_sql.client.session.mcp.server.jsonobjects.McpResultMetaData;
 import net.sourceforge.squirrel_sql.client.session.mcp.server.jsonobjects.McpResultRow;
 import net.sourceforge.squirrel_sql.client.session.mcp.server.jsonobjects.McpResultSet;
@@ -84,7 +83,7 @@ public class McpApprovalCallPreviewBuilder
             tableViewerRows.add(row);
             for( int i = 0; i < row.length; i++ )
             {
-               row[i] = mcpRow.cells().get(i).value();
+               row[i] = mcpRow.cells().get(i).fetchValue();
             }
          }
 
