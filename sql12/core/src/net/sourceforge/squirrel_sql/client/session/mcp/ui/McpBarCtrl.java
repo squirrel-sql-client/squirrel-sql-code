@@ -1,5 +1,9 @@
 package net.sourceforge.squirrel_sql.client.session.mcp.ui;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.JMenuItem;
+import javax.swing.JPopupMenu;
 import net.sourceforge.squirrel_sql.client.Main;
 import net.sourceforge.squirrel_sql.client.session.ISession;
 import net.sourceforge.squirrel_sql.client.session.event.ISQLPanelAdapter;
@@ -47,12 +51,56 @@ public class McpBarCtrl
       _panel.chkAllowAccessFormLocalhostOnly.addActionListener(e -> onConfigChanged());
 
       _panel.btnStartStopMcpServer.addActionListener(e -> onStartStopMcpServer());
+
+      _panel.txtMcpPort.addMouseListener(new MouseAdapter() {
+         @Override
+         public void mousePressed(MouseEvent e)
+         {
+            onTriggerMcpPortPopup(e);
+         }
+
+         @Override
+         public void mouseReleased(MouseEvent e)
+         {
+            onTriggerMcpPortPopup(e);
+         }
+      });
+
       _panel.btnCopyAiInfoPrompt.addActionListener(e -> onCopyAiInfoPrompt());
 
       _panel.btnSaveAiConfigMd.addActionListener(e -> onSaveAiConfigMd());
 
       _panel.btnMcpInfo.addActionListener(e -> onShowInfoDialog());
       updateEnabled();
+   }
+
+   private void onTriggerMcpPortPopup(MouseEvent me)
+   {
+      if(false == me.isPopupTrigger())
+      {
+         return;
+      }
+
+      JPopupMenu popupMenu = new JPopupMenu();
+
+      JMenuItem mnuCopyPort = new JMenuItem(s_stringMgr.getString("McpBarCtrl.mcp.port.copyPort"));
+      mnuCopyPort.addActionListener(e -> onCopyPortPlain());
+      popupMenu.add(mnuCopyPort);
+
+      popupMenu.show(_panel.txtMcpPort, me.getX(), me.getY());
+
+   }
+
+   private void onCopyPortPlain()
+   {
+      if(false == _panel.btnStartStopMcpServer.isSelected())
+      {
+         String msg = s_stringMgr.getString("McpBarCtrl.mcp.port.must.start.mcp.server.first");
+         Main.getApplication().getMessageHandler().showWarningMessage(msg);
+         return;
+      }
+
+      ClipboardUtil.copyToClip(_panel.txtMcpPort.getText());
    }
 
    private void onShowInfoDialog()

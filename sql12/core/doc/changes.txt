@@ -6,6 +6,8 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
+MCP-Server tab: Implemented right mouse menu to copy the MCP-Port.
+
 Enhancement of SQuirreL-MCP (AI access to SQuirreL):
   When SQuirreL users decide to approve any single MCP access an AI does
   and previews the results of AI-SQL-executions
@@ -18,7 +20,6 @@ Enhancement of SQuirreL-MCP (AI access to SQuirreL):
   -------------------------------
   The main objective of SQuirreL's MCP is to give the SQuirreL user complete control
   over which data the AI gets to see.
-
 
 Right mouse menu of UI tables:
   The copy column names menu item can now be configured to copy column names qualified.
