@@ -6,6 +6,8 @@ Not yet released, available in our GIT repository, snapshots and future releases
 
 Enhancements:
 
+MCP-Server: The AI call approve dialog's title now contains the Session name.
+
 MCP-Server tab: Implemented right mouse menu to copy the MCP-Port.
 
 Enhancement of SQuirreL-MCP (AI access to SQuirreL):

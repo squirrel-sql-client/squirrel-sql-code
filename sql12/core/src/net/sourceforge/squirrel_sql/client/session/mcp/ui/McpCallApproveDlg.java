@@ -46,7 +46,7 @@ public class McpCallApproveDlg extends JDialog
       // this options may be better to ensure the modal dialog becomes visible.
       super(owner, ModalityType.APPLICATION_MODAL);
       this.sqlEntryPanel = sqlEntryPanel;
-      setTitle(s_stringMgr.getString("McpCallApproveDlg.approve.ai.call.title"));
+      setTitle(s_stringMgr.getString("McpCallApproveDlg.approve.ai.call.title", sqlEntryPanel.getSession().getTitle()));
 
       getContentPane().setLayout(new GridLayout(1,1));
       getContentPane().add(splitPane);
